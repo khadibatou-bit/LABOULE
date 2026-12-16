@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Boule Restaurant · Commande à table</title>
+<meta name="claude:search" content="Page de commande à table pour le restaurant La Boule à Dakar, en noir et or. Le client scanne le QR de sa table, consulte la carte en français ou en anglais, commande, offre un plat à une autre table, partage l'addition, paie par Wave ou Orange Money et envoie la commande par WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0e0e0e;--card:#171717;--card2:#1c1c1c;--line:#2c2616;--red:#b08a2e;--red2:#c9a24a;--gold:#c9a24a;--gold2:#e4c477;--txt:#efe7d3;--mut:#9b9380}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,sans-serif;padding-bottom:90px}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+select,input,textarea{width:100%;background:#0e0e0e;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font:inherit}
+select:focus,input:focus,textarea:focus{outline:0;border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.lang{position:absolute;top:14px;right:14px;display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font-size:12px}
+.lang button{padding:5px 12px;color:var(--mut)}.lang button.on{background:var(--gold);color:#111;font-weight:600}
+.hero{position:relative;padding:50px 0 24px;text-align:center;background:radial-gradient(ellipse at 50% -10%,#2b2210 0%,var(--bg) 72%)}
+.logo{line-height:1}
+.logo small{display:block;letter-spacing:.4em;font-size:10px;color:var(--gold);padding-left:.4em}
+.logo b{display:block;font-family:'Playfair Display',serif;font-size:40px;font-weight:800;color:var(--gold2);letter-spacing:1px;margin:8px 0 6px}
+.logo b i{color:var(--red2);font-weight:500;font-size:30px;margin:0 4px}
+.rp{font-size:10px;letter-spacing:.04em;color:#e0a15a;border:1px dashed #6b4a22;border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap;font-weight:500;font-family:Inter}
+.tagl{letter-spacing:.28em;font-size:11px;color:var(--gold);margin:22px 0 6px}
+.hero h1{font-size:30px;font-weight:600;color:var(--txt)}
+.hero p{color:var(--mut);font-size:14px;margin-top:6px}
+.chip{display:inline-flex;gap:8px;align-items:center;margin-top:18px;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:8px 18px;font-size:13px;background:rgba(212,175,90,.06)}
+.chip.warn{border-color:var(--red2);color:#ffb3bf;background:rgba(201,40,63,.1)}
+.banner{border-radius:14px;padding:14px 16px;margin:14px 0 0;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.banner.live{background:linear-gradient(135deg,#2b2210,#171717);border:1px solid var(--red)}
+.banner.hh{background:linear-gradient(135deg,#2b2210,#171717);border:1px solid var(--gold)}
+.banner b{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold2);font-weight:600}
+.banner span{font-size:12.5px;color:var(--mut);display:block}
+.banner .cd{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold2);white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:5px;min-height:108px;transition:.2s}
+.tile:active{transform:scale(.97);border-color:var(--gold)}
+.tile .ic{font-size:22px}
+.tile strong{font-family:'Playfair Display',serif;font-size:16.5px;color:var(--gold2);font-weight:600;line-height:1.2}
+.tile span{display:block;font-size:12px;color:var(--mut);line-height:1.35}
+.tile.big{grid-column:1/-1;background:linear-gradient(135deg,#2b2210,#171717);border-color:var(--red2);flex-direction:row;align-items:center;justify-content:space-between;min-height:84px}
+.tile.big strong{font-size:20px}
+.sec{margin:34px 0 0}
+.sec h2{font-size:25px;color:var(--gold2);font-weight:600}
+.sec .sub{color:var(--mut);font-size:13px;margin:3px 0 14px}
+.orn{color:var(--gold);letter-spacing:.5em;font-size:10px;text-align:center;margin:14px 0}
+.conc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.conc .dt{display:flex;gap:14px;align-items:center}
+.conc .day{min-width:56px;text-align:center;border:1px solid var(--gold);border-radius:10px;padding:6px 0;color:var(--gold2);line-height:1.1}
+.conc .day b{display:block;font-family:'Playfair Display',serif;font-size:22px}
+.conc .day small{font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.conc h3{font-size:19px;font-weight:600;color:var(--txt)}
+.conc p{font-size:12.5px;color:var(--mut)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:8px 14px;font-size:13px}
+.btn.fill{background:var(--gold);color:#111;font-weight:600}
+.btn.red{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
+
+
+.fil{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.fil button{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--mut)}
+.fil button.on{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,90,.1)}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(14,14,14,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 18px;margin:0 -18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.fil::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
+.cat{padding-top:26px;scroll-margin-top:58px}
+.cat h3{font-size:24px;color:var(--gold2);font-weight:600}
+.cat .note{font-size:12px;color:var(--mut);margin:2px 0 4px}
+.it{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.it .l{flex:1}.it b{font-weight:600}
+.it p{font-size:12.5px;color:var(--mut);margin-top:3px}
+.it .pr{font-size:13px;margin-top:5px;color:var(--gold2);font-weight:500}
+.it .pr s{color:var(--mut);margin-right:6px;font-weight:400}
+.it .hhb{background:var(--red);color:#fff;font-size:10px;border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:600}
+.add{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);font-size:22px;line-height:1;flex:none;display:grid;place-items:center}
+.add:active{background:var(--gold);color:#111}
+.form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:16px 0 7px}
+.est{background:linear-gradient(135deg,#2b2210,#171717);border:1px solid var(--red2);border-radius:14px;padding:16px;margin-top:16px;text-align:center}
+.est b{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold2);display:block}
+.est small{color:var(--mut);font-size:12px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.info div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.info div:last-child{border:0}.info span{color:var(--mut)}
+.demo{margin:34px 0 10px;border:1px dashed #6b4a22;border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--mut)}
+.demo label{display:flex;gap:10px;align-items:center;margin-top:8px;color:var(--txt)}
+.demo input{width:18px;height:18px;accent-color:#d4af5a}
+
+
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0e0e0e 35%);display:none}
+#bar button{width:100%;max-width:600px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;background:var(--gold);color:#111;font-weight:600;padding:15px 20px;border-radius:14px;box-shadow:0 8px 30px rgba(212,175,90,.25)}
+.badge{background:#111;color:var(--gold2);border-radius:99px;padding:2px 10px;font-size:13px;margin-right:10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:#141414;border-top:1px solid var(--gold);border-radius:20px 20px 0 0;width:100%;max-width:600px;max-height:93vh;overflow:auto;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+.sheet h3{font-size:22px;color:var(--gold2);font-weight:600;margin-bottom:4px}
+.sheet .x{float:right;color:var(--mut);font-size:24px}
+.sheet .help{color:var(--mut);font-size:13px}
+.lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;color:var(--mut)}
+.opts button.on{border-color:var(--gold);color:#111;background:var(--gold);font-weight:600}
+.cta{width:100%;background:var(--gold);color:#111;font-weight:600;padding:15px;border-radius:12px;margin-top:20px;display:block;text-align:center}
+.cta.ghost{background:none;border:1px solid var(--gold);color:var(--gold2)}
+.ln{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ln .n{flex:1;font-size:14px}.ln small{display:block;color:var(--mut);font-size:12px}
+.q{display:flex;align-items:center;gap:10px}
+.q button{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;font-size:17px}
+.tot{display:flex;justify-content:space-between;font-size:18px;margin-top:16px}
+.tot b{color:var(--gold2);font-family:'Playfair Display',serif;font-size:22px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay button{border:1px solid var(--line);border-radius:12px;padding:14px 8px;font-weight:600}
+.pay button.on{border-color:var(--gold);background:#241d0d;color:var(--gold2)}
+.paybox{background:#0e0e0e;border:1px dashed var(--gold);border-radius:12px;padding:16px;margin-top:12px;font-size:14px}
+.paybox .num{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold2);letter-spacing:1px;margin:4px 0}
+.paybox ol{padding-left:18px;color:var(--mut);font-size:13px;margin-top:8px}
+.split{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:4px}
+.split .per{margin-top:8px;font-size:14px}.split .per b{color:var(--gold2)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:#d4af5a;flex:none}
+.cta.off{opacity:.35;pointer-events:none}
+.tblgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.tblgrid button{border:1px solid var(--line);border-radius:10px;padding:12px 0;font-size:15px}
+.tblgrid button:active{border-color:var(--gold);color:var(--gold2)}
+.done{text-align:center;padding:20px 4px}
+.done .ok{font-size:46px;color:var(--gold)}
+.review{background:linear-gradient(135deg,#2b2210,#171717);border:1px solid var(--red2);border-radius:12px;padding:14px;margin-top:18px;text-align:left;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);background:var(--gold);color:#111;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:60;display:none;max-width:90%;text-align:center}
+#qrpage{display:none;padding:30px 0}
+#qrpage .qrs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+#qrpage .qc{background:#fff;color:#111;border-radius:12px;padding:14px;text-align:center;font-weight:600;font-size:13px}
+#qrpage .qc div{display:flex;justify-content:center;margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="bar"><button id="barBtn"><span><span class="badge" id="barQty">0</span><span id="barLbl"></span></span><span id="barTot"></span></button></div>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<div class="wrap" id="qrpage">
+  <h2 class="serif" style="color:var(--gold2)">QR codes des tables</h2>
+  <p style="color:var(--mut);font-size:13px;margin-top:6px">Un QR par table, à imprimer et poser. Chacun ouvre la page du restaurant avec le numéro de table déjà rempli.</p>
+  <div class="qrs" id="qrs"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ============ CONFIG RESTAURANT — à remplacer pour le client ============ */
+const R={
+  nom:'La Boule',
+  whatsapp:'221770000000',   // WhatsApp qui reçoit les commandes
+  wave:'77 000 00 00',       // numéro Wave du restaurant
+  om:'77 000 00 00',         // numéro Orange Money
+  avis:'https://www.google.com/maps/search/Restaurant+La+Boule+Dakar', // lien avis Google
+  adresse:'Dakar (à compléter)',
+  tables:25
+};
+/* [nom fr, nom en, prix, desc fr, desc en, tags(v=végétarien,e=épicé), flags(a=accompagnement+sauce)] */
+const SIDES=[['Riz blanc','White rice'],['Pommes sautées','Sautéed potatoes'],['Frites','Fries'],['Légumes sautés','Sautéed vegetables'],['Légumes grillés','Grilled vegetables'],['Purée','Mashed potatoes'],['Gratin de pommes de terre','Potato gratin'],['Alloco','Fried plantain'],['Attiéké','Attiéké']];
+const SAUCES=[['Champignons','Mushroom'],['Poivre','Pepper'],['Roquefort','Roquefort'],['Bisque de fruits de mer','Seafood bisque'],['Tomate','Tomato'],['Curry','Curry'],['Créole','Creole'],['Citronnée aux herbes','Lemon & herbs']];
+const MENU=[
+{k:'pd',t:['Petits déjeuners','Breakfast'],n:['Lun–ven · servis de 7h à 11h · Week-end : brunch de 10h à 16h','Mon–Fri · served 7–11am · Weekend: brunch 10am–4pm'],i:[
+ ['Parisien','Parisian',7500,'Boisson chaude, jus pressé, viennoiseries (3 pièces), omelette jambon-fromage, pain beurre & confiture','Hot drink, fresh juice, pastries (3), ham & cheese omelette, bread with butter & jam','',''],
+ ['La Boule (Fusion)','La Boule (Fusion)',8500,'Boisson chaude, jus pressé, yaourt ou thiakry, œuf (cuisson au choix)','Hot drink, fresh juice, yoghurt or thiakry, egg (cooked to order)','',''],
+ ['La Pointe','La Pointe',3500,'Boisson chaude ou thé, viennoiserie (2 pièces)','Hot drink or tea, pastries (2)','',''],
+ ['Healthy','Healthy',7500,'Boisson chaude, jus pressé, fruits frais, granola, pancake banane','Hot drink, fresh juice, fresh fruit, granola, banana pancake','v','']]},
+{k:'oe',t:['Les œufs','Eggs'],i:[
+ ['Œufs brouillés','Scrambled eggs',2000,'','','v',''],['Œufs au plat','Fried eggs',2000,'','','v',''],['Omelette nature','Plain omelette',2000,'','','v',''],
+ ['Omelette jambon & fromage','Ham & cheese omelette',3500,'','','',''],['Omelette au poulet / viande','Chicken / meat omelette',4000,'','','','']]},
+{k:'en',t:['Les entrées','Starters'],i:[
+ ['Salade Cesare','Caesar salad',7500,'Poulet, laitue, œuf dur, tomates cerises, olives, croûtons, parmesan & sauce maison','Chicken, lettuce, boiled egg, cherry tomatoes, olives, croutons, parmesan & house dressing','',''],
+ ['Salade Niçoise « Revisitée »','Revisited niçoise salad',6500,'Thon, pommes de terre, haricots verts, anchois, vinaigrette moutarde','Tuna, potatoes, green beans, anchovies, mustard dressing','',''],
+ ['Salade Mixte au Buffala','Mixed salad with Buffala',8500,'Poulet & gambas laquées soja, fruits rouges secs, vinaigrette framboise','Soy-glazed chicken & prawns, dried red berries, raspberry dressing','',''],
+ ['Salade Burrata','Burrata salad',8500,'Rosace de tomate, coulis de pesto, burrata','Tomato rosette, pesto coulis, burrata','v',''],
+ ['Chèvre chaud, pommes caramélisées','Warm goat cheese, caramelised apples',6500,'Fromage de chèvre toasté, miel, roquette, vinaigrette balsamique','Toasted goat cheese, honey, rocket, balsamic dressing','v','']]},
+{k:'pl',t:['Planchas de partage','Sharing platters'],i:[
+ ['Plancha Fromage · 3 fromages','Cheese platter · 3 cheeses',7500,'Chèvre, Bleu d\'Auvergne, Gouda au cumin, Buffala, Brie, Emmental (au choix)','Goat, Bleu d\'Auvergne, cumin Gouda, Buffala, Brie, Emmental (your choice)','v',''],
+ ['Plancha Fromage · 5 fromages','Cheese platter · 5 cheeses',11500,'Chèvre, Bleu d\'Auvergne, Gouda au cumin, Buffala, Brie, Emmental (au choix)','Goat, Bleu d\'Auvergne, cumin Gouda, Buffala, Brie, Emmental (your choice)','v',''],
+ ['Plancha La Pointe','La Pointe platter',12000,'Guacamole, nuggets, chorizo, jambon de bœuf, féta, dinde fumée, sauce ail','Guacamole, nuggets, chorizo, beef ham, feta, smoked turkey, garlic sauce','',''],
+ ['Plancha Mixte de La Boule','La Boule mixed platter',15000,'Dibbi, albondigas, mini brochettes poulet, chipolatas, crevettes laquées, ailerons sauce tomate','Dibi, albondigas, mini chicken skewers, chipolatas, glazed prawns, wings in tomato sauce','','']]},
+{k:'pw',t:['Pâtes & woks','Pasta & woks'],i:[
+ ['Tagliatelles aux fruits de mer','Seafood tagliatelle',10000,'','','',''],['Tagliatelles poulet & champignons','Chicken & mushroom tagliatelle',7500,'','','',''],
+ ['Wok bœuf','Beef wok',8500,'Émincé de bœuf, légumes, nouilles sautées sauce thaï & soja','Sliced beef, vegetables, stir-fried noodles, Thai & soy sauce','',''],
+ ['Wok de gambas','Prawn wok',8500,'Gambas, légumes, nouilles sautées sauce thaï & soja','Prawns, vegetables, stir-fried noodles, Thai & soy sauce','',''],
+ ['Wok de poulet','Chicken wok',7500,'Émincé de poulet, légumes, nouilles sautées sauce thaï & soja','Sliced chicken, vegetables, stir-fried noodles, Thai & soy sauce','','']]},
+{k:'vi',t:['Viandes & volailles','Meat & poultry'],n:['Un accompagnement et une sauce au choix inclus','One side and one sauce of your choice included'],i:[
+ ['Filet de bœuf gourmand','Gourmet beef fillet',13500,'','','','a'],['Entrecôte grillée aux herbes fraîches','Grilled ribeye with fresh herbs',15500,'','','','a'],['Côte d\'agneau à la provençale','Provençal lamb chop',16500,'','','','a'],
+ ['Bœuf à la mexicaine','Mexican-style beef',7500,'Lamelles de bœuf, poivrons, oignons, maïs, piment, bouillon de bœuf','Beef strips, peppers, onions, corn, chili, beef broth','e','a'],
+ ['Cordon bleu à la Boule','La Boule cordon bleu',12000,'Tranche de jambon et fromage bien épicé','Ham and well-spiced cheese','e','a'],
+ ['Suprêmes de volaille','Chicken supreme',9500,'Escalope de poulet grillée coupée en tranches','Sliced grilled chicken escalope','','a'],
+ ['Poulet à l\'asiatique','Asian-style chicken',8500,'Médaillon milanaise sauté au soja sucré, poivrons & oignons','Breaded medallion sautéed in sweet soy, peppers & onions','','a']]},
+{k:'po',t:['Poissons & fruits de mer','Fish & seafood'],n:['Un accompagnement et une sauce au choix inclus','One side and one sauce of your choice included'],i:[
+ ['Cocotte de la mer','Seafood casserole',10500,'Poisson blanc, crevettes, moules, calamar, poireaux, carottes, crème','White fish, shrimp, mussels, squid, leeks, carrots, cream','','a'],
+ ['Thiof braisé au romarin','Rosemary-grilled thiof',13500,'','','','a'],['Gambas rôties aux fines herbes','Roasted prawns with herbs',12500,'','','','a'],
+ ['Filet de capitaine, écailles de pomme de terre','Nile perch fillet, potato scales',13000,'','','','a']]},
+{k:'ve',t:['Plats vegans','Vegan dishes'],i:[
+ ['Risotto aux champignons','Mushroom risotto',7000,'','','v',''],['Gnocchi aux légumes','Vegetable gnocchi',6500,'','','v',''],['Foniosotto','Foniosotto',8000,'','','v',''],
+ ['Linguines arrabbiata','Linguine arrabbiata',5500,'Sauce tomate relevée, olives noires','Spicy tomato sauce, black olives','ve','']]},
+{k:'de',t:['Les desserts','Desserts'],i:[
+ ['Cheesecake au caramel','Caramel cheesecake',5500,'Base de spéculoos, crème cheese, finition caramel','Speculoos base, cream cheese, caramel finish','v',''],
+ ['Fondant pistache','Pistachio fondant',6500,'Servi avec sa boule de glace','Served with a scoop of ice cream','v',''],
+ ['Assiette de fruits de saison','Seasonal fruit plate',4500,'','','v',''],
+ ['Délice de coco','Coconut delight',5500,'Mariage chocolat & coulis fruits de la passion','Chocolate & passion fruit coulis','v',''],
+ ['Café gourmand','Coffee & sweets',6500,'Café expresso accompagné de mignardises sucrées','Espresso with sweet treats','v',''],
+ ['Pain perdu La Boule','La Boule French toast',5500,'Servi avec sa boule de glace et son caramel','With a scoop of ice cream and caramel','v',''],
+ ['Glaces du jour','Ice creams of the day',3000,'2 boules au choix','2 scoops of your choice','v','']]},
+{k:'ke',t:['Le coin des enfants','Kids\' corner'],i:[
+ ['Fish and chips','Fish and chips',5500,'Lamelles de poisson panées en tempura, sauce tartare','Tempura-battered fish strips, tartare sauce','',''],
+ ['Linguines bolognaise','Linguine bolognese',5000,'Pâtes linguines et sauce bolognaise','Linguine with bolognese sauce','',''],
+ ['Sandwich Filet-O','Filet-O sandwich',4500,'Pain de mie, cheddar, tranche de viande grillée, sauce cocktail','Sandwich bread, cheddar, grilled meat, cocktail sauce','','']]}
+];
+const FORM=[['Cocktail dînatoire','Cocktail reception',8500],['Buffet','Buffet',10000],['Dîner assis','Seated dinner',15000]];
+
+/* ============ ÉTAT ============ */
+let LANG='fr',place=null,cart=[],pay='wave',cust='',note='',paid=false,split=1,filt='',demoMeal=false,tf=1,tS=0,tP=0;
+const t=(a,b)=>LANG==='fr'?a:b;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const f=n=>Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' ')+' FCFA';
+const lieu=()=>place?'Table '+place:null;
+const RP=()=>`<span class="rp">${t('à remplacer','to replace')}</span>`;
+(function(){const m=location.hash.match(/^#(?:table|salle)-(\d{1,2})$/);if(m)place=+m[1]})();
+
+function meal(){
+ const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60;
+ if(demoMeal||(day>=1&&day<=5&&h>=7&&h<11))return {on:1,fr:'Petits déjeuners en cours',en:'Breakfast is being served',sf:'Servis jusqu\'à 11h',se:'Served until 11am'};
+ if(!demoMeal&&(day===0||day===6)&&h>=10&&h<16)return {on:1,fr:'Brunch en cours',en:'Brunch is being served',sf:'Servi jusqu\'à 16h',se:'Served until 4pm'};
+ return {on:0,fr:'Petits déjeuners & brunch',en:'Breakfast & brunch',sf:'Lun–ven 7h–11h · Week-end : brunch 10h–16h',se:'Mon–Fri 7–11am · Weekend: brunch 10am–4pm'};
+}
+
+/* ============ RENDU ============ */
+function render(){
+ const m=meal();
+ const form=`<div class="form"><label>${t('Type d\'événement','Event type')}</label><select id="tEv"><option>${t('Anniversaire','Birthday')}</option><option>${t('Mariage','Wedding')}</option><option>${t('Séminaire / entreprise','Corporate event')}</option><option>${t('Repas de groupe','Group meal')}</option><option>${t('Cocktail privé','Private cocktail')}</option></select>
+ <label>${t('Nombre d\'invités','Guests')} : <b id="tG">30</b></label><input type="range" id="tGr" min="10" max="300" step="5" value="30" style="padding:0">
+ <label>${t('Formule','Package')}</label><div class="opts" id="tF">${FORM.map((x,i)=>`<button data-act="tf" data-i="${i}" class="${i===tf?'on':''}">${t(x[0],x[1])} · ${f(x[2])}/${t('pers.','pers.')}</button>`).join('')}</div>
+ <label>${t('Options','Options')}</label><div class="opts"><button id="tS" data-act="tx" data-x="s">${t('Service sur place','On-site service')} +100 000</button><button id="tP" data-act="tx" data-x="p">${t('Livraison à Dakar','Delivery in Dakar')} +15 000</button></div>
+ <label>${t('Date souhaitée','Preferred date')}</label><input type="date" id="tD">
+ <label>${t('Votre prénom','Your name')}</label><input id="tN" placeholder="Ex. Awa">
+ <div class="est"><small>${t('Estimation indicative','Indicative estimate')}${RP()}</small><b id="tE"></b><small>${t('Le restaurant confirme le devis définitif sur WhatsApp','The restaurant confirms the final quote on WhatsApp')}</small></div>
+ <a class="cta" id="tSend" target="_blank" rel="noopener">${t('Demander mon devis sur WhatsApp','Request my quote on WhatsApp')}</a></div>`;
+ const info=[[t('Adresse','Address'),R.adresse],[t('Petits déjeuners','Breakfast'),t('Lun–ven · 7h–11h','Mon–Fri · 7–11am')],['Brunch',t('Week-end · 10h–16h','Weekend · 10am–4pm')],[t('Paiement','Payment'),'Wave · Orange Money'],[t('Prix','Prices'),t('FCFA, taxes incluses','FCFA, taxes included')]].map(a=>`<div><span>${a[0]}</span><b style="font-weight:500;text-align:right">${a[1]}</b></div>`).join('');
+ $('#app').innerHTML=`
+ <header class="hero"><div class="lang"><button data-act="lang" data-l="fr" class="${LANG==='fr'?'on':''}">FR</button><button data-act="lang" data-l="en" class="${LANG==='en'?'on':''}">EN</button></div>
+  <div class="wrap"><div class="logo" style="text-align:center"><i style="font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);display:block;margin-bottom:-2px">LA</i><b style="font-family:'Playfair Display',serif;font-weight:800;font-size:46px;letter-spacing:2px;color:var(--gold);display:block;margin:0">BOULE</b><small>RESTAURANT</small></div>
+  <div class="tagl">PRESTIGE AUTOCHTON</div>
+  <h1>${t('Bienvenue','Welcome')}</h1><p>${t('Commandez et payez depuis votre table, en quelques secondes.','Order and pay from your table in seconds.')}</p>
+  <div class="orn">▲ • ▼ • ▲ • ▼ • ▲</div>
+  <div class="chip ${place?'':'warn'}" data-act="place" role="button" tabindex="0">◆ ${place?lieu():t('Choisir ma table','Choose my table')}</div></div></header>
+ <main class="wrap">
+  <div class="banner hh"><div><b>${t(m.fr,m.en)}</b><span>${t(m.sf,m.se)}</span></div>${m.on?`<div class="cd">● ${t('EN COURS','NOW')}</div>`:''}</div>
+  <div class="grid">
+   <button class="tile big" data-go="menu"><div><strong>${t('Voir la carte & commander','Menu & order')}</strong><span>${t('Plats, desserts, petits déjeuners','Dishes, desserts, breakfast')}</span></div><div style="font-size:28px">→</div></button>
+   <button class="tile" data-act="gift"><div class="ic">🎁</div><strong>${t('Offrir un plat ou un dessert','Send a dish or dessert')}</strong><span>${t('À une autre table, avec un petit mot','To another table, with a note')}</span></button>
+   <button class="tile" data-act="bday"><div class="ic">🎂</div><strong>${t('Anniversaire','Birthday')}</strong><span>${t('Dessert et bougie apportés à votre table','Dessert and candle brought to your table')}</span></button>
+   <button class="tile" data-cat="pd"><div class="ic">☕</div><strong>${t('Petit-déjeuner','Breakfast')}</strong><span>${t('Lun–ven 7h–11h · brunch le week-end','Mon–Fri 7–11am · weekend brunch')}</span></button>
+   <button class="tile" data-go="traiteur"><div class="ic">🍽</div><strong>${t('Traiteur & événements','Catering & events')}</strong><span>${t('Devis en 30 secondes','Quote in 30 seconds')}</span></button>
+   <a class="tile" target="_blank" rel="noopener" href="https://wa.me/${R.whatsapp}?text=${encodeURIComponent(t('OFFRES : je veux recevoir le plat du jour et les offres de La Boule.','OFFERS: I want to receive the dish of the day and La Boule offers.'))}"><div class="ic">✆</div><strong>${t('Plat du jour sur WhatsApp','Dish of the day on WhatsApp')}</strong><span>${t('Recevez les offres du restaurant','Get the restaurant\'s offers')}</span></a>
+   <button class="tile" data-go="infos"><div class="ic">◉</div><strong>${t('Infos pratiques','Info')}</strong><span>${t('Adresse, horaires, paiement','Address, hours, payment')}</span></button>
+  </div>
+  <section class="sec" id="menu"><div class="orn">◆ ◆ ◆</div><h2 style="text-align:center">${t('La Carte','The Menu')}</h2><div class="sub" style="text-align:center">${t('Tous nos prix sont en FCFA, taxes incluses','All prices in FCFA, taxes included')}</div>
+   <div class="fil" id="fil"></div><nav class="tabs" id="tabs"></nav><div id="catalog"></div></section>
+  <section class="sec" id="traiteur"><h2>${t('Traiteur & événements','Catering & events')}</h2><div class="sub">${t('Anniversaire, séminaire, repas de groupe : estimez votre budget','Birthday, corporate, group meal: estimate your budget')}</div>${form}</section>
+  <section class="sec" id="infos"><h2>${t('Infos pratiques','Information')}</h2><div class="info" style="margin-top:12px">${info}</div></section>
+  <div class="demo"><b style="color:var(--gold2)">${t('Mode démo (à retirer en production)','Demo mode (remove in production)')}</b><br>${t('Pour montrer l\'offre petit-déjeuner à toute heure :','To show the breakfast banner at any time:')}<label><input type="checkbox" id="dM" ${demoMeal?'checked':''}> ${t('Simuler l\'heure du petit-déjeuner','Simulate breakfast time')}</label></div>
+ </main>`;
+ renderCatalog();initTraiteur();upd();
+}
+function renderCatalog(){
+ const flt=[['',t('Tout','All')],['v',t('Végétarien','Vegetarian')],['e',t('Épicé','Spicy')]];
+ $('#fil').innerHTML=flt.map(a=>`<button data-act="fil" data-f="${a[0]}" class="${filt===a[0]?'on':''}">${a[1]}</button>`).join('');
+ const cats=MENU.map(c=>({c,items:c.i.filter(i=>!filt||i[5].includes(filt))})).filter(x=>x.items.length);
+ $('#tabs').innerHTML=cats.map((x,j)=>`<button data-tab="${x.c.k}" class="${j?'':'on'}">${t(x.c.t[0],x.c.t[1])}</button>`).join('');
+ $('#catalog').innerHTML=cats.map(({c,items})=>`<section class="cat" data-c="${c.k}"><h3>${t(c.t[0],c.t[1])}</h3>${c.n?`<div class="note">${t(c.n[0],c.n[1])}</div>`:''}${items.map(i=>{const j=MENU.indexOf(c)+'.'+c.i.indexOf(i);return `<div class="it"><div class="l"><b>${t(i[0],i[1])}</b>${i[3]?`<p>${t(i[3],i[4])}</p>`:''}<div class="pr">${f(i[2])}</div></div><button class="add" aria-label="+" data-add="${j}">+</button></div>`}).join('')}</section>`).join('')
+ +`<section class="cat"><h3>${t('Accompagnements & sauces','Sides & sauces')}</h3><div class="note">${t('Inclus avec viandes, poissons et volailles · supplément : 2 000 FCFA','Included with meat, fish and poultry · extra: 2,000 FCFA')}</div><p style="font-size:13px;color:var(--mut)"><b style="color:var(--gold)">${t('Accompagnements','Sides')}</b> — ${SIDES.map(x=>t(x[0],x[1])).join(' · ')}<br><br><b style="color:var(--gold)">${t('Sauces','Sauces')}</b> — ${SAUCES.map(x=>t(x[0],x[1])).join(' · ')}</p></section><div style="height:24px"></div>`;
+}
+
+/* ============ PANIER ============ */
+function toast(x){const e=$('#toast');e.textContent=x;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1600)}
+const total=()=>cart.reduce((a,l)=>a+l.price*l.q,0),qty=()=>cart.reduce((a,l)=>a+l.q,0);
+function upd(){$('#bar').style.display=qty()?'block':'none';$('#barQty').textContent=qty();$('#barLbl').textContent=t('Voir mon panier','View my order');$('#barTot').textContent=f(total())}
+function push(name,p,opt,extra){const k=cart.find(l=>l.name===name&&l.opt===opt&&!extra);if(k)k.q++;else cart.push(Object.assign({name,price:p,opt,q:1},extra||{}));toast(t('Ajouté · ','Added · ')+name);upd()}
+function open(html){$('#sheet').innerHTML=html;$('#ov').classList.add('on')}
+function close(){$('#ov').classList.remove('on')}
+function addItem(j){
+ const [a,b]=j.split('.').map(Number),i=MENU[a].i[b],nm=t(i[0],i[1]);
+ if(i[6].includes('a')){let s=0,sa=0;const draw=()=>{open(`<button class="x" data-act="close">×</button><h3>${nm}</h3><div style="color:var(--gold2)">${f(i[2])}</div>
+  <div class="lbl">${t('Accompagnement','Side')}</div><div class="opts">${SIDES.map((o,k)=>`<button data-s="${k}" class="${k===s?'on':''}">${t(o[0],o[1])}</button>`).join('')}</div>
+  <div class="lbl">${t('Sauce','Sauce')}</div><div class="opts">${SAUCES.map((o,k)=>`<button data-sa="${k}" class="${k===sa?'on':''}">${t(o[0],o[1])}</button>`).join('')}</div>
+  <button class="cta" id="okS">${t('Ajouter au panier','Add to order')}</button>`);
+  $$('[data-s]').forEach(x=>x.onclick=()=>{s=+x.dataset.s;draw()});$$('[data-sa]').forEach(x=>x.onclick=()=>{sa=+x.dataset.sa;draw()});
+  $('#okS').onclick=()=>{push(nm,i[2],t(SIDES[s][0],SIDES[s][1])+' · '+t('sauce ','sauce ')+t(SAUCES[sa][0],SAUCES[sa][1]));close()}};draw()}
+ else push(nm,i[2],'');
+}
+function placeSheet(after){
+ open(`<button class="x" data-act="close">×</button><h3>${t('Votre table','Your table')}</h3><p class="help">${t('En scannant le QR code de la table, ceci se remplit tout seul.','Scanning the table QR code fills this in automatically.')}</p>
+ <div class="tblgrid">${Array.from({length:R.tables},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('')}</div>`);
+ $$('[data-n]').forEach(b=>b.onclick=()=>{place=+b.dataset.n;render();close();if(after)after()});
+}
+function giftSheet(){
+ if(!place)return placeSheet(giftSheet);
+ const groups=MENU.filter(c=>['en','pl','pw','vi','po','ve','de'].includes(c.k));
+ open(`<button class="x" data-act="close">×</button><h3>🎁 ${t('Offrir un plat ou un dessert','Send a dish or dessert')}</h3><p class="help">${t('Le serveur l\'apporte à l\'autre table avec votre message.','The waiter brings it to the other table with your note.')}</p>
+ <div class="lbl">${t('À quelle table ?','Which table?')}</div><input id="gn" type="number" min="1" max="${R.tables}" value="1">
+ <div class="lbl">${t('Quel plat ?','Which dish?')}</div><select id="gd">${groups.map(c=>`<optgroup label="${t(c.t[0],c.t[1])}">${c.i.map((i,k)=>`<option value="${MENU.indexOf(c)}.${k}">${t(i[0],i[1])} · ${f(i[2])}</option>`).join('')}</optgroup>`).join('')}</select>
+ <div class="lbl">${t('Votre message','Your note')}</div><textarea id="gm" rows="2" placeholder="${t('Ex. Bon appétit de la part de la table 4 !','E.g. Enjoy, from table 4!')}"></textarea>
+ <button class="cta" id="gok">${t('Ajouter au panier','Add to order')}</button>`);
+ $('#gok').onclick=()=>{const [a,b]=$('#gd').value.split('.').map(Number),i=MENU[a].i[b],dest='Table '+$('#gn').value,msg=$('#gm').value.trim();
+  push(t(i[0],i[1]),i[2],'🎁 '+t('Offert à ','For ')+dest+(msg?' — « '+msg+' »':''),{gift:{to:dest,msg}});close()};
+}
+function bdaySheet(){
+ if(!place)return placeSheet(bdaySheet);
+ open(`<button class="x" data-act="close">×</button><h3>🎂 ${t('Anniversaire','Birthday')}</h3><p class="help">${t('L\'équipe apporte un dessert avec une bougie à votre table. Le dessert choisi est facturé.','The team brings a dessert with a candle to your table. The chosen dessert is charged.')}</p>
+ <div class="lbl">${t('Prénom de la personne fêtée','Birthday person\'s name')}</div><input id="bn" placeholder="Ex. Awa">
+ <div class="lbl">${t('Dessert','Dessert')}</div><select id="bd">${MENU.find(c=>c.k==='de').i.map((i,k)=>`<option value="${k}">${t(i[0],i[1])} · ${f(i[2])}</option>`).join('')}</select>
+ <button class="cta" id="bok">${t('Ajouter au panier','Add to order')}</button>`);
+ $('#bok').onclick=()=>{const v=$('#bn').value.trim();if(!v)return toast(t('Indiquez un prénom','Enter a name'));const i=MENU.find(c=>c.k==='de').i[+$('#bd').value];
+  push('🎂 '+t(i[0],i[1]),i[2],t('Anniversaire de ','Birthday of ')+v+' — '+t('avec bougie','with candle'),{svc:1});close()};
+}
+
+/* ============ TRAITEUR ============ */
+function initTraiteur(){
+ const upT=()=>{const g=+$('#tGr').value;$('#tG').textContent=g;const e=g*FORM[tf][2]+tS*100000+tP*15000;$('#tE').textContent=t('à partir de ','from ')+f(e);
+  const msg=`*${t('DEMANDE DE DEVIS','QUOTE REQUEST')} — ${R.nom}*\n${t('Événement','Event')} : ${$('#tEv').value}\n${t('Invités','Guests')} : ${g}\n${t('Formule','Package')} : ${FORM[tf][0]}\n${t('Service sur place','On-site service')} : ${tS?'oui':'non'}\n${t('Livraison','Delivery')} : ${tP?'oui':'non'}\n${t('Date','Date')} : ${$('#tD').value||'—'}\n${t('Estimation','Estimate')} : ${f(e)}\n${t('Nom','Name')} : ${$('#tN').value||'—'}`;
+  $('#tSend').href='https://wa.me/'+R.whatsapp+'?text='+encodeURIComponent(msg)};
+ ['tGr','tEv','tD','tN'].forEach(i=>$('#'+i).oninput=upT);window.upT=upT;
+ $('#tS').classList.toggle('on',!!tS);$('#tP').classList.toggle('on',!!tP);upT();
+}
+
+/* ============ PANIER / PAIEMENT ============ */
+function cartSheet(){
+ const nm=pay==='wave'?'Wave':'Orange Money',num=pay==='wave'?R.wave:R.om,T=total(),per=Math.ceil(T/split/5)*5;
+ open(`<button class="x" data-act="close">×</button><h3>${t('Ma commande','My order')}</h3>
+ ${cart.map((l,i)=>`<div class="ln"><div class="n">${l.name}${l.opt?`<small>${l.opt}</small>`:''}<small style="color:var(--gold2)">${f(l.price*l.q)}</small></div><div class="q"><button data-m="${i}">−</button><span>${l.q}</span><button data-p="${i}">+</button></div></div>`).join('')||`<p style="color:var(--mut);padding:20px 0">${t('Votre panier est vide.','Your order is empty.')}</p>`}
+ <div class="tot"><span>Total</span><b>${f(T)}</b></div>
+ <div class="lbl">${t('Votre table','Your table')}</div><button class="opts" data-act="place2" style="width:100%"><span style="border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:8px 14px;font-size:13px">${place?lieu()+' · '+t('modifier','change'):t('Choisir ma table','Choose my table')}</span></button>
+ <div class="lbl">${t('Votre prénom','Your name')}</div><input id="cust" value="${cust}" placeholder="Ex. Awa">
+ <div class="lbl">${t('Une précision ? (allergie, cuisson…)','Anything to add? (allergy, cooking…)')}</div><textarea id="note" rows="2">${note}</textarea>
+ <div class="lbl">${t('Partager l\'addition','Split the bill')}</div>
+ <div class="split"><div class="opts">${[1,2,3,4,5,6,8].map(k=>`<button data-sp="${k}" class="${k===split?'on':''}">${k===1?t('Seul','Solo'):k+' '+t('pers.','people')}</button>`).join('')}</div>
+  ${split>1?`<div class="per">${t('Chacun envoie','Each person sends')} <b>${f(per)}</b> ${t('par','via')} ${nm}</div>`:''}</div>
+ <div class="lbl">${t('Paiement','Payment')}</div>
+ <div class="pay"><button data-pay="wave" class="${pay==='wave'?'on':''}">Wave</button><button data-pay="om" class="${pay==='om'?'on':''}">Orange Money</button></div>
+ <div class="paybox">${split>1?t('Chaque personne envoie sa part','Each person sends their share'):t('Envoyez','Send')} <b>${f(split>1?per:T)}</b> ${t('au numéro','to the')} ${nm} ${t('de','number of')} ${R.nom} :<div class="num">${num}</div>
+  <button class="opts" data-act="copy" data-n="${num}"><span style="border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;color:var(--mut)">${t('Copier le numéro','Copy number')}</span></button>
+  <ol><li>${t('Ouvrez '+nm+' et envoyez le montant.','Open '+nm+' and send the amount.')}</li><li>${t('Cochez la case ci-dessous.','Tick the box below.')}</li><li>${t('Envoyez la commande : elle arrive en cuisine par WhatsApp.','Send the order: it reaches the kitchen on WhatsApp.')}</li></ol></div>
+ <label class="chk"><input type="checkbox" id="paid" ${paid?'checked':''}><span>${split>1?t('Tout le monde a envoyé sa part','Everyone has sent their share'):t('J\'ai effectué le paiement de ','I have paid ')+f(T)}</span></label>
+ <a class="cta off" id="send" target="_blank" rel="noopener">${t('Envoyer ma commande sur WhatsApp','Send my order on WhatsApp')}</a>`);
+ const send=$('#send');
+ const refresh=()=>{cust=$('#cust').value;note=$('#note').value;paid=$('#paid').checked;
+  const ok=cart.length&&place&&paid;send.classList.toggle('off',!ok);
+  const L=cart.map(l=>{if(l.gift)return `🎁 ${l.q} × ${l.name} — ${t('OFFERT à ','GIFT for ')}${l.gift.to}${l.gift.msg?' : « '+l.gift.msg+' »':''} (${t('de la part de','from')} ${cust||lieu()||'?'}) — ${f(l.price*l.q)}`;
+   return `• ${l.q} × ${l.name}${l.opt?' ('+l.opt+')':''} — ${f(l.price*l.q)}`}).join('\n');
+  const msg=`*${t('NOUVELLE COMMANDE','NEW ORDER')} — ${R.nom}*\n${t('Table','Table')} : ${place||'?'}\n${t('Client','Guest')} : ${cust||'—'}\n\n${L}\n\n*TOTAL : ${f(T)}*\n${t('Paiement','Payment')} : ${nm} (${t('déclaré payé','declared paid')})${split>1?'\n'+t('Addition partagée à ','Bill split between ')+split+' : '+f(per)+'/'+t('pers.','person'):''}${note?'\n'+t('Précision','Note')+' : '+note:''}`;
+  send.href='https://wa.me/'+R.whatsapp+'?text='+encodeURIComponent(msg)};
+ $$('#sheet input,#sheet textarea').forEach(x=>x.oninput=refresh);refresh();
+ $$('[data-sp]').forEach(b=>b.onclick=()=>{cust=$('#cust').value;note=$('#note').value;split=+b.dataset.sp;cartSheet()});
+ $$('[data-pay]').forEach(b=>b.onclick=()=>{cust=$('#cust').value;note=$('#note').value;pay=b.dataset.pay;cartSheet()});
+ $$('[data-m]').forEach(b=>b.onclick=()=>{const l=cart[b.dataset.m];if(--l.q<=0)cart.splice(b.dataset.m,1);upd();cartSheet()});
+ $$('[data-p]').forEach(b=>b.onclick=()=>{cart[b.dataset.p].q++;upd();cartSheet()});
+ send.onclick=()=>{setTimeout(()=>{cart=[];paid=false;split=1;upd();$('#sheet').innerHTML=`<div class="done"><div class="ok">✓</div><h3>${t('Commande envoyée','Order sent')}</h3><p style="color:var(--mut);margin-top:8px">${t('Elle arrive en cuisine. Merci et bon appétit chez '+R.nom+' !','It is on its way to the kitchen. Thank you and enjoy your meal at '+R.nom+'!')}</p>
+  <div class="review"><b style="color:var(--gold2)">⭐ ${t('Un petit geste de notre part','A little treat from us')}</b><br>${t('Laissez-nous un avis Google et montrez votre écran au serveur : un café ou une glace vous est offert.','Leave us a Google review and show your screen to the waiter: a coffee or an ice cream is on us.')}${RP()}<br><a class="btn fill" style="display:inline-block;margin-top:10px" target="_blank" rel="noopener" href="${R.avis}">${t('Laisser un avis','Leave a review')}</a></div>
+  <button class="cta ghost" data-act="close">${t('Fermer','Close')}</button></div>`},400)};
+}
+$('#barBtn').onclick=cartSheet;
+
+/* ============ ÉVÉNEMENTS ============ */
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){const x=$('#'+g.dataset.go);x&&x.scrollIntoView({behavior:'smooth'});return}
+ const ct=e.target.closest('[data-cat]');if(ct){const x=$(`.cat[data-c="${ct.dataset.cat}"]`);x&&x.scrollIntoView({behavior:'smooth'});return}
+ const tb=e.target.closest('[data-tab]');if(tb){$$('#tabs button').forEach(b=>b.classList.toggle('on',b===tb));const x=$(`.cat[data-c="${tb.dataset.tab}"]`);x&&x.scrollIntoView({behavior:'smooth'});return}
+ const ad=e.target.closest('[data-add]');if(ad){addItem(ad.dataset.add);return}
+ const a=e.target.closest('[data-act]');if(!a)return;const d=a.dataset;
+ switch(d.act){
+  case 'lang':LANG=d.l;document.documentElement.lang=LANG;render();break;
+  case 'place':placeSheet();break;
+  case 'place2':placeSheet(cartSheet);break;
+  case 'gift':giftSheet();break;
+  case 'bday':bdaySheet();break;
+  case 'fil':filt=d.f;renderCatalog();break;
+  case 'close':close();break;
+  case 'tf':tf=+d.i;$$('#tF button').forEach((b,i)=>b.classList.toggle('on',i===tf));window.upT();break;
+  case 'tx':if(d.x==='s'){tS=1-tS;$('#tS').classList.toggle('on',!!tS)}else{tP=1-tP;$('#tP').classList.toggle('on',!!tP)}window.upT();break;
+  case 'copy':try{navigator.clipboard.writeText(d.n.replace(/\s/g,'')).then(()=>toast(t('Numéro copié','Number copied')),()=>toast(d.n))}catch(x){toast(d.n)}break;
+ }
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('change',e=>{if(e.target.id==='dM'){demoMeal=e.target.checked;render()}});
+
+/* ============ PAGE QR (#qr) ============ */
+if(location.hash==='#qr'){
+ $('#app').style.display='none';$('#bar').style.display='none';$('#qrpage').style.display='block';
+ const base=location.href.split('#')[0].split('?')[0];
+ for(let i=1;i<=R.tables;i++){const d=document.createElement('div');d.className='qc';d.innerHTML='<div></div>Table '+i;$('#qrs').appendChild(d);try{new QRCode(d.firstChild,{text:base+'#table-'+i,width:120,height:120})}catch(x){}}
+}else render();
+</script>
+
+</body>
+</html>
